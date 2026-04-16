@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Face Stress Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        video {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            margin-top: 15px;
+        }
+
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .stress-low { color: #4CAF50; }
+        .stress-medium { color: #FF9800; }
+        .stress-high { color: #F44336; }
+    </style>
+</head>
+<body>
+
+<!-- Floating background -->
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+
+<div class="background">
+    <div class="glass-card">
+        <h1>Live Face Stress Detection</h1>
+        <p class="tagline">Sit still and look at the camera</p>
+
+        <div class="divider"></div>
+
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+
+        <div id="stressStatus" class="status">Initializing camera...</div>
+    </div>
+</div>
+
+<script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const stressStatus = document.getElementById("stressStatus");
+
+    // Start Camera Automatically
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+            video.srcObject = stream;
+            stressStatus.innerText = "Analyzing stress...";
+            startStressDetection();
+        })
+        .catch(() => {
+            stressStatus.innerText = "Camera access denied!";
+        });
+
+    // Capture frame every 2 seconds
+    function startStressDetection() {
+        setInterval(() => {
+            captureAndSendFrame();
+        }, 2000);
+    }
+
+    function captureAndSendFrame() {
+        const ctx = canvas.getContext("2d");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const imageData = canvas.toDataURL("image/jpeg");
+
+        fetch("/analyze_face_live", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: imageData })
+        })
+        .then(res => res.json())
+        .then(data => {
+            updateStressUI(data.stress);
+        })
+        .catch(() => {
+            stressStatus.innerText = "Detecting...";
+        });
+    }
+
+    function updateStressUI(level) {
+        stressStatus.className = "status";
+
+        if (level === "Low") {
+            stressStatus.classList.add("stress-low");
+        } else if (level === "Medium") {
+            stressStatus.classList.add("stress-medium");
+        } else {
+            stressStatus.classList.add("stress-high");
+        }
+
+        stressStatus.innerText = "Stress Level: " + level;
+    }
+</script>
+
+</body>
+</html>

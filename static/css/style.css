@@ -1,0 +1,603 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* BODY BACKGROUND */
+body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #fdf6e3, #f5efe6, #fdf6e3);
+    background-size: 300% 300%;
+    animation: backgroundFlow 20s ease infinite;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND FLOW */
+@keyframes backgroundFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* FLOATING SHAPES */
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(45px);
+    opacity: 0.35;
+    animation: floatShape 14s ease-in-out infinite;
+    z-index: 0;
+}
+
+.shape1 {
+    width: 260px;
+    height: 260px;
+    background: #e9c46a;
+    top: 10%;
+    left: -120px;
+}
+
+.shape2 {
+    width: 340px;
+    height: 340px;
+    background: #f4a261;
+    bottom: 5%;
+    right: -150px;
+    animation-delay: 4s;
+}
+
+.shape3 {
+    width: 200px;
+    height: 200px;
+    background: #e76f51;
+    top: 70%;
+    left: 55%;
+    animation-delay: 7s;
+}
+
+@keyframes floatShape {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -40px); }
+}
+
+/* CENTERING */
+.background {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+/* GLASS CARD (RESPONSIVE) */
+.glass-card {
+    width: 90%;
+    max-width: 500px;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 22px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    animation: fadeIn 1.2s ease, floatCard 6s ease-in-out infinite;
+}
+
+/* FADE IN */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARD FLOAT */
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* TITLE */
+.glass-card h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    color: #2c2c2c;
+    margin-bottom: 12px;
+    animation: titleGlow 4s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 5px rgba(212, 163, 115, 0.3); }
+    50% { text-shadow: 0 0 15px rgba(212, 163, 115, 0.6); }
+}
+
+.tagline {
+    font-size: 15px;
+    color: #6b6b6b;
+    margin-bottom: 20px;
+}
+
+.divider {
+    width: 70px;
+    height: 4px;
+    background-color: #d4a373;
+    margin: 0 auto 22px auto;
+    border-radius: 10px;
+}
+
+.description {
+    font-size: 14.5px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+button {
+    padding: 14px 34px;
+    background-color: #d4a373;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+button:hover {
+    background-color: #b5835a;
+    transform: translateY(-4px);
+}
+
+/* ---------- CHOOSE PAGE OPTIONS ---------- */
+
+.options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.option-card {
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    text-decoration: none;
+    color: #2c2c2c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.option-card .icon {
+    font-size: 34px;
+}
+
+.option-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: #fdf6e3;
+}
+
+/* ---------- CHATGPT STYLE CHAT (LIQUID) ---------- */
+
+.chatgpt-container {
+    width: 100%;
+    max-width: 480px;
+    min-width: 280px;
+    background: white;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+.chat-header {
+    padding: 14px;
+    background: #b5835a;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 18px 18px 0 0;
+}
+
+.chat-messages {
+    padding: 15px;
+    height: 45vh;
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.bot-message {
+    background: #fdf6e3;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.user-message {
+    background: #d4a373;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+/* INPUT */
+.chat-input {
+    display: flex;
+    padding: 12px;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.chat-input button {
+    background: #b5835a;
+    color: white;
+    border-radius: 10px;
+}
+
+/* STRESS METER */
+.stress-meter {
+    padding: 10px 15px;
+}
+
+.meter-bar {
+    width: 100%;
+    height: 12px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8bc34a, #ff9800, #f44336);
+    transition: width 0.5s ease;
+}
+
+.meter-text {
+    margin-top: 6px;
+    font-size: 13px;
+    text-align: center;
+}
+/* BACK BUTTON */
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.85);
+    color: #2c2c2c;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Hover effect */
+.back-btn:hover {
+    background: #d4a373;
+    color: white;
+    transform: translateX(-3px);
+}
+/* TOP RIGHT ACTION BUTTONS */
+
+.top-actions {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.action-btn {
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+}
+
+/* Close button */
+.close-btn {
+    background: rgba(255,255,255,0.85);
+    color: #444;
+}
+
+.close-btn:hover {
+    background: #e63946;
+    color: white;
+}
+
+/* Next button */
+.next-btn {
+    background: #d4a373;
+    color: white;
+}
+
+.next-btn:hover {
+    background: #b5835a;
+    transform: translateX(3px);
+}
+/* ================= CALM ZONE ================= */
+
+.calm-body {
+    margin: 0;
+    height: 100vh;
+    background: #efe6d8;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.calm-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT IMAGE SECTION */
+.calm-image {
+    width: 40%;
+    background-image: url("../images/buddha.webp");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom left;
+
+    /* Blend image with background */
+    background-color: #efe6d8;
+    opacity: 0.9;
+}
+
+/* RIGHT TEXT SECTION */
+.calm-content {
+    width: 60%;
+    padding: 60px;
+    background: #efe6d8;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.calm-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.quote {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 30px;
+    color: #444;
+}
+
+.calm-content ul {
+    margin-bottom: 30px;
+}
+
+.calm-content button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    background: #6b705c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Back button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 1rem;
+}
+/* ---------- CALM ZONE PAGE ---------- */
+
+.calm-body {
+    height: 100vh;
+    background: #f5efe6;
+    overflow: hidden;
+}
+
+/* Main layout */
+.calm-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* LEFT IMAGE */
+.calm-image {
+    width: 40%;
+    background-image: 
+        linear-gradient(
+            to right,
+            rgba(245,239,230,0.95),
+            rgba(245,239,230,0.6),
+            rgba(245,239,230,0.2)
+        ),
+        url("../images/buddha.png");
+
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+
+/* RIGHT CONTENT */
+.calm-content {
+    width: 60%;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #f5efe6;
+}
+
+.calm-content h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+    color: #3a3a3a;
+}
+
+.calm-quote {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+    .calm-container {
+        flex-direction: column;
+    }
+
+    .calm-image {
+        width: 100%;
+        height: 40%;
+        background-position: center;
+    }
+
+    .calm-content {
+        width: 100%;
+        height: 60%;
+        padding: 30px;
+    }
+}
+/* ---------------- CALM PAGE ---------------- */
+
+.calm-body {
+    height: 100vh;
+    background: linear-gradient(120deg, #fdf6e3, #f5efe6);
+    overflow: hidden;
+}
+
+/* Layout */
+.calm-container {
+    display: flex;
+    height: 100%;
+}
+
+/* LEFT IMAGE */
+.calm-image {
+    flex: 1;
+    background:
+        linear-gradient(to right, rgba(253,246,227,0.2), rgba(253,246,227,1)),
+        url("../images/buddha.png");
+    background-size: cover;
+    background-position: center;
+    animation: slideLeft 1.8s ease forwards;
+}
+
+/* RIGHT CONTENT */
+.calm-content {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideRight 1.8s ease forwards;
+}
+
+/* Slide Animations */
+@keyframes slideLeft {
+    from { transform: translateX(-120px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+    from { transform: translateX(120px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* BREATHING */
+.breathing-box {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.breathing-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(212,163,115,0.6);
+    margin: auto;
+    animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+
+.breathing-text {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* QUOTE */
+.calm-quote {
+    font-size: 18px;
+    font-style: italic;
+    margin: 25px 0;
+    animation: fadeIn 2s ease;
+}
+
+/* Fade */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.book-card a {
+    text-decoration: none;
+    color: #6b705c;
+}
+
+.book-card a:hover {
+    color: #b5835a;
+    text-decoration: underline;
+}
+.exit-btn {
+    padding: 12px 22px;   /* ⬅ increased size */
+    border-radius: 25px;
+    font-size: 15px;      /* ⬅ slightly bigger text */
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    background: #d4a373;
+    color: white;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+}
+
+
+.exit-btn:hover {
+    background: #3a5a40;
+    transform: translateY(-2px);
+}

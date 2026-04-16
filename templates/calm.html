@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calm Zone</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(253,246,227,0.15),
+                    rgba(253,246,227,0.6)
+                ),
+                url("../static/images/buddha.png");
+
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+
+            animation:
+                fadeIn 1.4s ease forwards,
+                breatheImage 8s ease-in-out infinite;
+            animation-delay: 0s, 1.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes breatheImage {
+            0%   { background-size: 104%; }
+            50%  { background-size: 108%; }
+            100% { background-size: 104%; }
+        }
+
+        /* EXIT BUTTON */
+        .top-actions {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 10;
+        }
+
+        .exit-btn {
+            padding: 7px 16px;
+            border-radius: 22px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            background: #d4a373;
+            color: white;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+            transition: all 0.25s ease;
+        }
+
+        .exit-btn:hover {
+            background: #b5835a;
+        }
+
+        /* CONTENT */
+        .calm-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: clamp(24px, 6vw, 60px);
+            max-width: 720px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            color: #3a3a3a;
+            margin-bottom: 16px;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(18px, 3vw, 22px);
+            font-style: italic;
+            color: #4b4b4b;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .books h3 {
+            font-size: clamp(16px, 2.5vw, 18px);
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #3a3a3a;
+        }
+
+        .books p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            max-width: 520px;
+        }
+
+        .stress-text {
+            margin-top: 14px;
+            font-size: 14px;
+            color: #6b705c;
+            font-style: italic;
+        }
+
+        /* BUTTON WITH FADE-IN */
+        .primary-btn {
+            margin-top: 26px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #6b705c;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            width: fit-content;
+            opacity: 0;
+            animation: buttonFade 1.6s ease forwards;
+            animation-delay: 2.2s;
+        }
+
+        .primary-btn:hover {
+            background: #555a48;
+        }
+
+        @keyframes buttonFade {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- EXIT BUTTON -->
+<div class="top-actions">
+    <button class="exit-btn" onclick="exitApp()">Exit</button>
+</div>
+
+<div class="calm-content">
+    <h1>🌿 Take a Moment</h1>
+
+    <div class="quote">
+        “Your mind deserves the same care as your body.”
+    </div>
+
+    <div class="books">
+        <h3>📖 Engage Yourself with Some Novels</h3>
+        <p>
+            Sometimes, getting lost in a story is the gentlest way
+            to give your thoughts a place to rest.
+        </p>
+
+        <div class="stress-text" id="stressMessage"></div>
+    </div>
+
+    <button class="primary-btn" onclick="goExplore()">Explore More</button>
+</div>
+
+<script>
+function exitApp() {
+    window.location.href = "/feedback";
+}
+
+function goExplore() {
+    window.location.href = "/books";
+}
+
+/* STRESS-BASED TEXT */
+const params = new URLSearchParams(window.location.search);
+const level = params.get("level") || "low";
+
+const stressMessage = document.getElementById("stressMessage");
+
+if (level === "high") {
+    stressMessage.innerText =
+        "You’ve been carrying a lot. Let stories hold some of that weight for you.";
+}
+else if (level === "moderate") {
+    stressMessage.innerText =
+        "A gentle escape can help your mind slow down and reset.";
+}
+else {
+    stressMessage.innerText =
+        "You seem steady. A calm story can help you stay grounded.";
+}
+</script>
+
+</body>
+</html>

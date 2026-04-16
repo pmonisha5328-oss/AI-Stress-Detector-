@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Books</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #fdf6e3, #f5efe6);
+            padding: 30px;
+        }
+
+        /* TOP EXIT BUTTON (SAME AS CALM PAGE) */
+        .top-actions {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 10;
+        }
+
+        .exit-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            background: #d4a373;
+            color: white;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+            transition: all 0.25s ease;
+        }
+
+        .exit-btn:hover {
+            background: #b5835a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #3a3a3a;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .book-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .book-card h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #2c2c2c;
+        }
+
+        .book-card a {
+            text-decoration: none;
+            color: #2c2c2c;
+        }
+
+        .book-card a:hover {
+            text-decoration: underline;
+        }
+
+        .book-card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- EXIT BUTTON -->
+<div class="top-actions">
+    <button class="exit-btn" onclick="exitApp()">Exit</button>
+</div>
+
+<div class="container">
+    <h1>📚 Books to Help You Feel Better</h1>
+
+    <div class="books-grid">
+
+        <div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/1847941834" target="_blank">
+            Atomic Habits
+        </a>
+    </h3>
+    <p>
+        Helps build small positive routines that reduce stress
+        and bring long-term calm and control.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/0345538010" target="_blank">
+            The Power of Now
+        </a>
+    </h3>
+    <p>
+        Encourages mindfulness and living in the present,
+        reducing anxiety and overthinking.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/1786891832" target="_blank">
+            Reasons to Stay Alive
+        </a>
+    </h3>
+    <p>
+        A comforting book that offers hope and understanding
+        during emotionally difficult times.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/178633089X" target="_blank">
+            Ikigai
+        </a>
+    </h3>
+    <p>
+        Explores purpose and balance in life, helping readers
+        reconnect with meaning and peace.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/0349411905" target="_blank">
+            Deep Work
+        </a>
+    </h3>
+    <p>
+        Improves focus and helps eliminate distractions
+        that cause mental fatigue.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/0345472322" target="_blank">
+            Mindset
+        </a>
+    </h3>
+    <p>
+        Encourages a growth mindset and reduces fear
+        of failure and self-doubt.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/0804137382" target="_blank">
+            Essentialism
+        </a>
+    </h3>
+    <p>
+        Teaches how to focus on what truly matters
+        and remove unnecessary stress.
+    </p>
+</div>
+
+
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/1788162056" target="_blank">
+            Stillness Is the Key
+        </a>
+    </h3>
+    <p>
+        Encourages mental clarity and emotional control
+        through calm reflection.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/1611803438" target="_blank">
+            When Things Fall Apart
+        </a>
+    </h3>
+    <p>
+        Guides readers through difficult emotions
+        with compassion and wisdom.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/0241257263" target="_blank">
+            The Comfort Book
+        </a>
+    </h3>
+    <p>
+        A collection of gentle reminders that
+        provide comfort and emotional support.
+    </p>
+</div>
+
+<div class="book-card">
+    <h3>
+        <a href="https://www.amazon.in/dp/080701429X" target="_blank">
+            Man’s Search for Meaning
+        </a>
+    </h3>
+    <p>
+        Explores purpose and resilience,
+        even during life’s hardest moments.
+    </p>
+</div>
+</div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function exitApp() {
+    window.location.href = "/feedback";
+}
+</script>
+
+</body>
+</html>

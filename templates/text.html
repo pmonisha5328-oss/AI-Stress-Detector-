@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Stress Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- Back Button -->
+<a href="{{ url_for('choose') }}" class="back-btn">← Back</a>
+
+<!-- Top Right Buttons -->
+<div class="top-actions">
+    
+    <a href="{{ url_for('calm') }}" class="action-btn next-btn">Next →</a>
+</div>
+
+<div class="background">
+    <div class="chatgpt-container">
+
+        <!-- Header -->
+        <div class="chat-header">
+            🤖 AI Stress Assistant
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatBox">
+            <div class="bot-message">
+                Hello 👋<br>
+                How are you feeling today?
+            </div>
+        </div>
+
+        <!-- Stress Meter -->
+        <div class="stress-meter">
+            <div class="meter-label">Stress Level</div>
+            <div class="meter-bar">
+                <div class="meter-fill" id="stressFill"></div>
+            </div>
+            <div class="meter-text" id="stressText">0% – Calm</div>
+        </div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Type your message here..."
+            />
+            <button type="button" onclick="analyzeStress()">Send</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function analyzeStress() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    const chatBox = document.getElementById("chatBox");
+
+    // Show user message
+    chatBox.innerHTML += `
+        <div class="user-message">🧑 ${text}</div>
+    `;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Call Flask AI
+    fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        // Update stress meter
+        document.getElementById("stressFill").style.width = data.percentage + "%";
+        document.getElementById("stressText").innerText =
+            data.percentage + "% – " + data.level;
+
+        // Bot reply
+        chatBox.innerHTML += `
+            <div class="bot-message">
+                🤖 <strong>${data.level}</strong><br>
+                Stress Score: ${data.percentage}%<br>
+                ${data.message}
+            </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // Auto-redirect on high stress
+        if (data.percentage >= 70) {
+            setTimeout(() => {
+                window.location.assign("/calm");
+            }, 1500);
+        }
+    });
+
+    input.value = "";
+}
+
+// Manual navigation
+function goToCalm() {
+    window.location.assign("/calm");
+}
+
+function goHome() {
+    window.location.assign("/");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Stress Chat - Voice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Back Button -->
+<a href="{{ url_for('choose') }}" class="back-btn">← Back</a>
+
+<!-- Top Right Buttons -->
+<div class="top-actions">
+    
+    <button type="button" class="action-btn next-btn" onclick="goToCalm()">Next →</button>
+</div>
+
+<div class="background">
+    <div class="chatgpt-container">
+
+        <!-- Header -->
+        <div class="chat-header">
+            🤖 AI Stress Assistant (Voice)
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatBox">
+            <div class="bot-message">
+                Hello 👋<br>
+                How are you feeling today? You can speak your feelings.
+            </div>
+        </div>
+
+        <!-- Stress Meter -->
+        <div class="stress-meter">
+            <div class="meter-label">Stress Level</div>
+            <div class="meter-bar">
+                <div class="meter-fill" id="stressFill"></div>
+            </div>
+            <div class="meter-text" id="stressText">0% – Calm</div>
+        </div>
+
+        <!-- Voice Input -->
+        <div class="chat-input">
+            <button type="button" onclick="startVoice()" id="voiceBtn">🎤 Speak</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Voice recognition setup
+let recognition;
+if ('webkitSpeechRecognition' in window) {
+    recognition = new webkitSpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = function() {
+        document.getElementById('voiceBtn').innerText = "🎤 Listening...";
+    }
+
+    recognition.onend = function() {
+        document.getElementById('voiceBtn').innerText = "🎤 Speak";
+    }
+
+    recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        sendVoiceMessage(transcript);
+    };
+
+    recognition.onerror = function(event) {
+        console.error('Speech recognition error', event);
+        document.getElementById('voiceBtn').innerText = "🎤 Speak";
+    };
+} else {
+    document.getElementById('voiceBtn').disabled = true;
+    document.getElementById('voiceBtn').title = "Voice input not supported in this browser";
+}
+
+function startVoice() {
+    if (recognition) recognition.start();
+}
+
+function sendVoiceMessage(text) {
+    if (!text) return;
+    const chatBox = document.getElementById("chatBox");
+
+    // Show user message
+    chatBox.innerHTML += `<div class="user-message">🧑 ${text}</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Call Flask AI
+    fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        // Update stress meter
+        document.getElementById("stressFill").style.width = data.percentage + "%";
+        document.getElementById("stressText").innerText = data.percentage + "% – " + data.level;
+
+        // Bot reply
+        chatBox.innerHTML += `
+            <div class="bot-message">
+                🤖 <strong>${data.level}</strong><br>
+                Stress Score: ${data.percentage}%<br>
+                ${data.message}
+            </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        // Optional: auto-redirect if very high stress
+        if (data.percentage >= 70) {
+            setTimeout(() => {
+                window.location.assign(`/calm_voice?level=high`);
+            }, 1500);
+        }
+    });
+}
+
+// Navigation
+function goHome() {
+    window.location.assign("/");
+}
+
+// Go to Calm page with dynamic stress level
+function goToCalm() {
+    const stressFill = document.getElementById("stressFill").style.width; // "75%"
+    let level = "low";
+
+    const percentage = parseInt(stressFill);
+    if (percentage >= 70) {
+        level = "high";
+    } else if (percentage >= 40) {
+        level = "moderate";
+    }
+
+    window.location.href = `/calm_voice?level=${level}`;
+}
+</script>
+
+</body>
+</html>
