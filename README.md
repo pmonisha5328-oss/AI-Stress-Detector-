@@ -43,28 +43,3 @@ pip package manager
 Webcam (for facial detection)
 #Run the Flask application
 python app.py
-📁 Project Structure
-text
-stress-detection-app/
-│
-├── app.py                  # Flask main application
-├── requirements.txt        # Python dependencies
-├── static/
-│   ├── css/
-│   │   └── style.css       # Glassmorphism UI styling
-│   ├── js/
-│   │   └── main.js         # Camera streaming & API calls
-│   └── assets/
-│
-├── templates/
-│   ├── index.html          # Landing page
-│   ├── text.html           # Text input module
-│   ├── voice.html          # Voice input module
-│   └── face.html           # Facial detection module
-│
-├── models/
-│   ├── text_model.py       # NLP stress scoring
-│   ├── voice_model.py      # Speech emotion analysis
-│   └── face_model.py       # FER emotion detection
-│
-└── README.md
